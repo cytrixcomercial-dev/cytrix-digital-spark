@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, Linkedin, MapPin, Phone, Globe, ContactRound } from "lucide-react";
 import { pageHead } from "@/lib/seo";
-import logo from "@/assets/opriun-logo-transparent.png";
+import logo from "@/assets/opriun-wordmark-light.svg.asset.json";
 import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/cartao")({
@@ -23,11 +23,11 @@ function CartaoPage() {
     <section className="glow-top">
       <div className="mx-auto max-w-xl px-5 py-16 text-center">
         <img
-          src={logo}
+          src={logo.url}
           alt="Opriun"
-          className="mx-auto h-16 w-auto"
-          width={320}
-          height={64}
+          className="mx-auto h-auto w-[266px] max-w-full"
+          width={1318}
+          height={318}
         />
 
         <h1 className="mt-8 text-2xl font-bold md:text-3xl">
