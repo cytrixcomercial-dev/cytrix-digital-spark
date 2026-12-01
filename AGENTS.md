@@ -10,7 +10,6 @@
 <!-- LOVABLE:END -->
 
 ## Hosting
-- Use CDN asset pointers for the shared uploaded wordmark, with a light variant on dark surfaces; derive public app icons from the same mark to keep branding consistent.
 - Self-hosting on Node (Hostinger) uses `npm run build:node` + `npm start` (nitro `node-server` preset); keep server code runtime-agnostic so both Lovable (Cloudflare) and Node builds work.
 - Contact form inserts into leads first and fails if that insert fails; CRM and email run only afterwards as best-effort notifications, so every reported success is a persisted lead.
 - Gate email notifications on confirmed local database persistence; email alone cannot mark a contact as delivered, so failed inserts never produce misleading email-only success.
