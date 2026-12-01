@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, Linkedin, MapPin, Phone, Download } from "lucide-react";
-import logo from "@/assets/opriun-logo-light-transparent.png.asset.json";
+const logo = { url: "/brand/opriun-logo-light.png" };
 import contatoQr from "@/assets/cytrix-vcard-qr.png";
 import { trackEvent } from "@/lib/analytics";
 

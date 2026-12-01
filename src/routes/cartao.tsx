@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, Linkedin, MapPin, Phone, Globe, ContactRound } from "lucide-react";
 import { pageHead } from "@/lib/seo";
-import logo from "@/assets/opriun-logo-light-transparent.png.asset.json";
+const logo = { url: "/brand/opriun-logo-light.png" };
 import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/cartao")({

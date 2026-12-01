@@ -17,3 +17,4 @@
 - Keep global request logging in `src/start.ts` with ISO timestamps, method, query-free URL, status, duration and a server-generated UUID shared through `request-diagnostics.server.ts` with form responses and the `X-Request-ID` header; this correlates failures across Cloudflare and Node without retaining requests.
 - Log only allowlisted error codes and channel statuses, never raw errors, stacks, provider bodies or submitted data; return safe form errors with the request ID so diagnostics cannot expose personal data or secrets.
 - Validate both public forms with the shared contact schema before calling the server; validate representative text before adding its origin/region prefix so metadata cannot bypass message validation.
+- Site images that must load on the Hostinger self-hosted build (logos etc.) live as real files in `public/` (e.g. `public/brand/`), not Lovable asset pointers: `/__l5e/` URLs only resolve on Lovable hosting and 404 on Hostinger.
