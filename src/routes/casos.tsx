@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Clock, Layers, Plug, Target } from "lucide-react";
+import { ArrowRight, Clock, Layers, Plug } from "lucide-react";
 import { pageHead } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
@@ -186,22 +186,6 @@ function CasosPage() {
             Situação, o que foi feito, prazo e{" "}
             <span className="text-gradient-brand">resultado medido</span>
           </h1>
-          <p className="text-muted-foreground mt-6 max-w-2xl text-base leading-relaxed md:text-lg">
-            Cada caso mostra o antes e o depois com o mesmo indicador.
-          </p>
-
-          <div className="border-brand-orange/40 bg-brand-orange/5 mt-9 max-w-2xl rounded-lg border p-5">
-            <div className="flex items-start gap-3">
-              <Target className="text-brand-orange mt-0.5 size-5 shrink-0" />
-              <div>
-                <p className="font-semibold">Os três casos desta página são ilustrativos</p>
-                <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
-                  Setores, números e resultados são fictícios e servem para mostrar o formato do
-                  trabalho e o tipo de indicador que medimos. Não são clientes reais da Opriun.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
