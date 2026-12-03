@@ -64,7 +64,7 @@ const squads = [
 ];
 
 const companyData = [
-  { label: "Razão social", value: "Cytrix Technologies Ltda" },
+  { label: "Razão social", value: "Opriun Technologies Ltda" },
   { label: "Nome comercial", value: "Opriun" },
   { label: "CNPJ", value: "50.445.596/0001-01" },
   { label: "Fundação", value: "Abril de 2023" },

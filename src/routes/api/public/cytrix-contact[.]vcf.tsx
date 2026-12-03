@@ -22,7 +22,7 @@ export const Route = createFileRoute("/api/public/cytrix-contact.vcf")({
           "BEGIN:VCARD",
           "VERSION:3.0",
           "FN:Opriun",
-          "ORG:CYTRIX TECHNOLOGIES LTDA",
+          "ORG:Opriun Technologies Ltda",
           "TEL;TYPE=CELL,VOICE,WHATSAPP:+5541996890003",
           "EMAIL;TYPE=INTERNET,WORK:comercial@opriun.com.br",
           "ADR;TYPE=WORK:;;Avenida Vicente Machado, 520 - Centro;Curitiba;PR;80420-010;Brasil",

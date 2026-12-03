@@ -124,7 +124,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           currenciesAccepted: "BRL",
           paymentAccepted: "Credit Card, Bank Transfer, PIX",
           name: "OPRIUN",
-          legalName: "CYTRIX TECHNOLOGIES LTDA",
+          legalName: "OPRIUN TECHNOLOGIES LTDA",
           taxID: "50.445.596/0001-01",
           description:
             "Consultoria de dados e IA: engenharia de dados, business intelligence, governança e agentes autônomos de IA.",
