@@ -106,6 +106,22 @@ export function Footer() {
             </li>
             <li>
               <Link
+                to="/casos"
+                className="text-muted-foreground hover:text-brand-orange transition-colors"
+              >
+                Casos
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/blog"
+                className="text-muted-foreground hover:text-brand-orange transition-colors"
+              >
+                Blog
+              </Link>
+            </li>
+            <li>
+              <Link
                 to="/equipe-de-dados"
                 className="text-muted-foreground hover:text-brand-orange transition-colors"
               >

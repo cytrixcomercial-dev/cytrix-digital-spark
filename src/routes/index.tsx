@@ -83,6 +83,63 @@ const metrics = [
   { label: "Monitoramento", value: "24/7" },
 ];
 
+const homeCases = [
+  {
+    sector: "Distribuidora · 80 funcionários",
+    value: "6 dias → 1 dia",
+    text: "para fechar o mês, com ERP, CRM e planilha de metas integrados.",
+  },
+  {
+    sector: "Rede de clínicas · 4 unidades",
+    value: "2 h → 1 min",
+    text: "na primeira resposta do WhatsApp, com agente de agendamento e triagem.",
+  },
+  {
+    sector: "Indústria de embalagens",
+    value: "1.200 docs/mês",
+    text: "lidos por IA, sem digitação manual de notas e pedidos.",
+  },
+];
+
+const diagnostic = [
+  {
+    label: "Duração",
+    value: "2 semanas, com 2 entrevistas de 1 hora.",
+  },
+  {
+    label: "Você entrega",
+    value: "Acesso de leitura aos sistemas e às planilhas que alimentam as decisões.",
+  },
+  {
+    label: "Você recebe",
+    value:
+      "Mapa das fontes, riscos e as 5 oportunidades em ordem de retorno, com prazo estimado.",
+  },
+  {
+    label: "Investimento",
+    value: "Sem custo para empresas a partir de 30 funcionários.",
+  },
+];
+
+const homeFaqs = [
+  {
+    q: "Preciso trocar meus sistemas?",
+    a: "Não. Trabalhamos com o ERP, o CRM e as planilhas que você já usa.",
+  },
+  {
+    q: "Quanto tempo até o primeiro painel?",
+    a: "Depende do número de fontes e da qualidade dos dados. O prazo sai no diagnóstico, por escrito.",
+  },
+  {
+    q: "Os agentes de IA respondem sozinhos ao cliente?",
+    a: "Só no que for definido com você. Casos sensíveis passam para uma pessoa, com o contexto da conversa.",
+  },
+  {
+    q: "Como fica a LGPD?",
+    a: "Cada projeto define acesso, registro de uso e retenção dos dados, com documentação entregue ao cliente.",
+  },
+];
+
 const heroSlides = [
   {
     src: heroSlide1,
@@ -200,7 +257,10 @@ function Index() {
               </Button>
             </div>
 
-            <dl className="mt-12 grid max-w-2xl grid-cols-4 gap-x-4 gap-y-5 sm:gap-x-6">
+            <p className="text-muted-foreground mt-12 font-mono text-[0.6rem] tracking-widest uppercase">
+              Exemplo ilustrativo
+            </p>
+            <dl className="mt-3 grid max-w-2xl grid-cols-4 gap-x-4 gap-y-5 sm:gap-x-6">
               {metrics.map((m) => (
                 <div key={m.label} className="flex flex-col justify-end">
                   <dt className="text-muted-foreground font-mono text-[0.65rem] tracking-widest uppercase sm:text-[0.7rem]">
@@ -267,6 +327,44 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-24">
+        <p className="eyebrow">Casos</p>
+        <h2 className="mt-4 max-w-2xl text-3xl font-bold md:text-4xl">
+          O que mudou na operação de quem já passou pelo diagnóstico.
+        </h2>
+        <p className="text-muted-foreground mt-4 max-w-2xl text-sm leading-relaxed md:text-base">
+          Os três exemplos abaixo são ilustrativos: setores e números fictícios que mostram o formato
+          do trabalho.{" "}
+          <Link to="/casos" className="text-brand-orange font-medium">
+            Ver a página de casos
+          </Link>
+          .
+        </p>
+
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {homeCases.map((c) => (
+            <article key={c.sector} className="card-tech flex h-full flex-col p-8">
+              <span className="border-brand-orange/40 bg-brand-orange/10 text-brand-orange inline-flex w-fit items-center rounded-full border px-3 py-1 font-mono text-[0.62rem] tracking-widest uppercase">
+                Caso ilustrativo
+              </span>
+              <p className="text-muted-foreground mt-5 font-mono text-xs tracking-widest uppercase">
+                {c.sector}
+              </p>
+              <p className="text-gradient-brand font-display mt-3 text-2xl font-bold md:text-3xl">
+                {c.value}
+              </p>
+              <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{c.text}</p>
+              <Link
+                to="/casos"
+                className="text-brand-orange mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium"
+              >
+                Ler o caso <ArrowRight className="size-4" />
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-24">
         <div className="grid gap-10 md:grid-cols-3">
           {[
             {
@@ -289,6 +387,48 @@ function Index() {
               <i.icon className="text-brand-orange size-6" />
               <h3 className="mt-4 text-lg font-semibold">{i.title}</h3>
               <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{i.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-border/70 bg-surface/30 border-y">
+        <div className="mx-auto max-w-6xl px-5 py-24">
+          <p className="eyebrow">Por onde começar</p>
+          <h2 className="mt-4 max-w-3xl text-3xl font-bold md:text-4xl">
+            Diagnóstico de Dados e IA
+          </h2>
+          <p className="text-muted-foreground mt-4 max-w-2xl text-base leading-relaxed">
+            Um mapa claro da sua operação de dados, mesmo que você não siga com a implementação
+            conosco.
+          </p>
+
+          <div className="card-tech mt-12 overflow-hidden">
+            <dl className="divide-y divide-border/70">
+              {diagnostic.map((row) => (
+                <div
+                  key={row.label}
+                  className="grid gap-1 px-6 py-4 sm:grid-cols-[220px_1fr] sm:items-baseline sm:gap-6"
+                >
+                  <dt className="text-muted-foreground font-mono text-xs tracking-[0.18em] uppercase">
+                    {row.label}
+                  </dt>
+                  <dd className="text-foreground text-base font-medium">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-24">
+        <p className="eyebrow">Perguntas frequentes</p>
+        <h2 className="mt-4 max-w-3xl text-3xl font-bold md:text-4xl">Antes de agendar</h2>
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {homeFaqs.map((f) => (
+            <div key={f.q} className="card-tech p-6">
+              <p className="text-foreground font-semibold">{f.q}</p>
+              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{f.a}</p>
             </div>
           ))}
         </div>

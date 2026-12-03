@@ -1,8 +1,11 @@
 # Roadmap — Opriun
 
 - [x] Quem Somos: novo conteúdo da proposta, sem a seção do fundador
-- [ ] Casos + números da home — espera resposta (em uso: não publicar)
-- [ ] Formulário de contato (3 campos, aceita Gmail?) — espera resposta
-- [ ] Abrangência da mudança (só conteúdo ou visual também) — espera resposta
-- [ ] Blog (listagem + 2 posts) e página de Casos — dependem das respostas acima
+- [x] Casos: página nova com os 3 casos publicados como ilustrativos
+- [x] Números da home: etiqueta "Exemplo ilustrativo" acima das métricas
+- [x] Blog: listagem + 2 artigos (consultoria de BI, fechamento em planilha)
+- [x] Agentes de IA: missão, integrações e indicador por agente + "com o humano no controle"
+- [x] Menu, rodapé, sitemap e SEO das páginas novas
+- [x] Formulário de contato: manter o atual (5 campos, bloqueio de e-mails gratuitos)
+- [x] Traduções dos textos novos nos 6 idiomas
 - [ ] Publicar na Hostinger depois das mudanças aprovadas

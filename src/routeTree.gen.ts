@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AgentesDeIaRouteImport } from './routes/agentes-de-ia'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CartaoRouteImport } from './routes/cartao'
+import { Route as CasosRouteImport } from './routes/casos'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as EquipeDeDadosRouteImport } from './routes/equipe-de-dados'
 import { Route as MetodoRouteImport } from './routes/metodo'
@@ -22,6 +24,9 @@ import { Route as SejaUmRepresentanteComercialRouteImport } from './routes/seja-
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SolucoesRouteImport } from './routes/solucoes'
 import { Route as TermosDeUsoRouteImport } from './routes/termos-de-uso'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogConsultoriaDeBiRouteImport } from './routes/blog.consultoria-de-bi'
+import { Route as BlogFechamentoDoMesEmPlanilhaRouteImport } from './routes/blog.fechamento-do-mes-em-planilha'
 import { Route as SolucoesIndexRouteImport } from './routes/solucoes.index'
 import { Route as SolucoesBiDataQualityRouteImport } from './routes/solucoes.bi-data-quality'
 import { Route as SolucoesBiIaOutsourcingRouteImport } from './routes/solucoes.bi-ia-outsourcing'
@@ -40,9 +45,19 @@ const AgentesDeIaRoute = AgentesDeIaRouteImport.update({
   path: '/agentes-de-ia',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CartaoRoute = CartaoRouteImport.update({
   id: '/cartao',
   path: '/cartao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CasosRoute = CasosRouteImport.update({
+  id: '/casos',
+  path: '/casos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContatoRoute = ContatoRouteImport.update({
@@ -96,6 +111,22 @@ const TermosDeUsoRoute = TermosDeUsoRouteImport.update({
   path: '/termos-de-uso',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BlogRoute,
+} as any)
+const BlogConsultoriaDeBiRoute = BlogConsultoriaDeBiRouteImport.update({
+  id: '/consultoria-de-bi',
+  path: '/consultoria-de-bi',
+  getParentRoute: () => BlogRoute,
+} as any)
+const BlogFechamentoDoMesEmPlanilhaRoute =
+  BlogFechamentoDoMesEmPlanilhaRouteImport.update({
+    id: '/fechamento-do-mes-em-planilha',
+    path: '/fechamento-do-mes-em-planilha',
+    getParentRoute: () => BlogRoute,
+  } as any)
 const SolucoesIndexRoute = SolucoesIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -137,7 +168,9 @@ const ApiPublicCytrixContactDotvcfRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/agentes-de-ia': typeof AgentesDeIaRoute
+  '/blog': typeof BlogRouteWithChildren
   '/cartao': typeof CartaoRoute
+  '/casos': typeof CasosRoute
   '/contato': typeof ContatoRoute
   '/equipe-de-dados': typeof EquipeDeDadosRoute
   '/metodo': typeof MetodoRoute
@@ -148,11 +181,14 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucoes': typeof SolucoesRouteWithChildren
   '/termos-de-uso': typeof TermosDeUsoRoute
+  '/blog/consultoria-de-bi': typeof BlogConsultoriaDeBiRoute
+  '/blog/fechamento-do-mes-em-planilha': typeof BlogFechamentoDoMesEmPlanilhaRoute
   '/solucoes/bi-data-quality': typeof SolucoesBiDataQualityRoute
   '/solucoes/bi-ia-outsourcing': typeof SolucoesBiIaOutsourcingRoute
   '/solucoes/bi-platform': typeof SolucoesBiPlatformRoute
   '/solucoes/business-intelligence': typeof SolucoesBusinessIntelligenceRoute
   '/solucoes/data-consulting': typeof SolucoesDataConsultingRoute
+  '/blog/': typeof BlogIndexRoute
   '/solucoes/': typeof SolucoesIndexRoute
   '/api/public/cytrix-contact.vcf': typeof ApiPublicCytrixContactDotvcfRoute
 }
@@ -160,6 +196,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/agentes-de-ia': typeof AgentesDeIaRoute
   '/cartao': typeof CartaoRoute
+  '/casos': typeof CasosRoute
   '/contato': typeof ContatoRoute
   '/equipe-de-dados': typeof EquipeDeDadosRoute
   '/metodo': typeof MetodoRoute
@@ -169,11 +206,14 @@ export interface FileRoutesByTo {
   '/seja-um-representante-comercial': typeof SejaUmRepresentanteComercialRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termos-de-uso': typeof TermosDeUsoRoute
+  '/blog/consultoria-de-bi': typeof BlogConsultoriaDeBiRoute
+  '/blog/fechamento-do-mes-em-planilha': typeof BlogFechamentoDoMesEmPlanilhaRoute
   '/solucoes/bi-data-quality': typeof SolucoesBiDataQualityRoute
   '/solucoes/bi-ia-outsourcing': typeof SolucoesBiIaOutsourcingRoute
   '/solucoes/bi-platform': typeof SolucoesBiPlatformRoute
   '/solucoes/business-intelligence': typeof SolucoesBusinessIntelligenceRoute
   '/solucoes/data-consulting': typeof SolucoesDataConsultingRoute
+  '/blog': typeof BlogIndexRoute
   '/solucoes': typeof SolucoesIndexRoute
   '/api/public/cytrix-contact.vcf': typeof ApiPublicCytrixContactDotvcfRoute
 }
@@ -181,7 +221,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/agentes-de-ia': typeof AgentesDeIaRoute
+  '/blog': typeof BlogRouteWithChildren
   '/cartao': typeof CartaoRoute
+  '/casos': typeof CasosRoute
   '/contato': typeof ContatoRoute
   '/equipe-de-dados': typeof EquipeDeDadosRoute
   '/metodo': typeof MetodoRoute
@@ -192,11 +234,14 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucoes': typeof SolucoesRouteWithChildren
   '/termos-de-uso': typeof TermosDeUsoRoute
+  '/blog/consultoria-de-bi': typeof BlogConsultoriaDeBiRoute
+  '/blog/fechamento-do-mes-em-planilha': typeof BlogFechamentoDoMesEmPlanilhaRoute
   '/solucoes/bi-data-quality': typeof SolucoesBiDataQualityRoute
   '/solucoes/bi-ia-outsourcing': typeof SolucoesBiIaOutsourcingRoute
   '/solucoes/bi-platform': typeof SolucoesBiPlatformRoute
   '/solucoes/business-intelligence': typeof SolucoesBusinessIntelligenceRoute
   '/solucoes/data-consulting': typeof SolucoesDataConsultingRoute
+  '/blog/': typeof BlogIndexRoute
   '/solucoes/': typeof SolucoesIndexRoute
   '/api/public/cytrix-contact.vcf': typeof ApiPublicCytrixContactDotvcfRoute
 }
@@ -205,7 +250,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/agentes-de-ia'
+    | '/blog'
     | '/cartao'
+    | '/casos'
     | '/contato'
     | '/equipe-de-dados'
     | '/metodo'
@@ -216,11 +263,14 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/solucoes'
     | '/termos-de-uso'
+    | '/blog/consultoria-de-bi'
+    | '/blog/fechamento-do-mes-em-planilha'
     | '/solucoes/bi-data-quality'
     | '/solucoes/bi-ia-outsourcing'
     | '/solucoes/bi-platform'
     | '/solucoes/business-intelligence'
     | '/solucoes/data-consulting'
+    | '/blog/'
     | '/solucoes/'
     | '/api/public/cytrix-contact.vcf'
   fileRoutesByTo: FileRoutesByTo
@@ -228,6 +278,7 @@ export interface FileRouteTypes {
     | '/'
     | '/agentes-de-ia'
     | '/cartao'
+    | '/casos'
     | '/contato'
     | '/equipe-de-dados'
     | '/metodo'
@@ -237,18 +288,23 @@ export interface FileRouteTypes {
     | '/seja-um-representante-comercial'
     | '/sitemap.xml'
     | '/termos-de-uso'
+    | '/blog/consultoria-de-bi'
+    | '/blog/fechamento-do-mes-em-planilha'
     | '/solucoes/bi-data-quality'
     | '/solucoes/bi-ia-outsourcing'
     | '/solucoes/bi-platform'
     | '/solucoes/business-intelligence'
     | '/solucoes/data-consulting'
+    | '/blog'
     | '/solucoes'
     | '/api/public/cytrix-contact.vcf'
   id:
     | '__root__'
     | '/'
     | '/agentes-de-ia'
+    | '/blog'
     | '/cartao'
+    | '/casos'
     | '/contato'
     | '/equipe-de-dados'
     | '/metodo'
@@ -259,11 +315,14 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/solucoes'
     | '/termos-de-uso'
+    | '/blog/consultoria-de-bi'
+    | '/blog/fechamento-do-mes-em-planilha'
     | '/solucoes/bi-data-quality'
     | '/solucoes/bi-ia-outsourcing'
     | '/solucoes/bi-platform'
     | '/solucoes/business-intelligence'
     | '/solucoes/data-consulting'
+    | '/blog/'
     | '/solucoes/'
     | '/api/public/cytrix-contact.vcf'
   fileRoutesById: FileRoutesById
@@ -271,7 +330,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AgentesDeIaRoute: typeof AgentesDeIaRoute
+  BlogRoute: typeof BlogRouteWithChildren
   CartaoRoute: typeof CartaoRoute
+  CasosRoute: typeof CasosRoute
   ContatoRoute: typeof ContatoRoute
   EquipeDeDadosRoute: typeof EquipeDeDadosRoute
   MetodoRoute: typeof MetodoRoute
@@ -301,11 +362,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AgentesDeIaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cartao': {
       id: '/cartao'
       path: '/cartao'
       fullPath: '/cartao'
       preLoaderRoute: typeof CartaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/casos': {
+      id: '/casos'
+      path: '/casos'
+      fullPath: '/casos'
+      preLoaderRoute: typeof CasosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contato': {
@@ -378,6 +453,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermosDeUsoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/consultoria-de-bi': {
+      id: '/blog/consultoria-de-bi'
+      path: '/consultoria-de-bi'
+      fullPath: '/blog/consultoria-de-bi'
+      preLoaderRoute: typeof BlogConsultoriaDeBiRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/fechamento-do-mes-em-planilha': {
+      id: '/blog/fechamento-do-mes-em-planilha'
+      path: '/fechamento-do-mes-em-planilha'
+      fullPath: '/blog/fechamento-do-mes-em-planilha'
+      preLoaderRoute: typeof BlogFechamentoDoMesEmPlanilhaRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/solucoes/': {
       id: '/solucoes/'
       path: '/'
@@ -430,6 +526,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface BlogRouteChildren {
+  BlogConsultoriaDeBiRoute: typeof BlogConsultoriaDeBiRoute
+  BlogFechamentoDoMesEmPlanilhaRoute: typeof BlogFechamentoDoMesEmPlanilhaRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+}
+
+const BlogRouteChildren: BlogRouteChildren = {
+  BlogConsultoriaDeBiRoute: BlogConsultoriaDeBiRoute,
+  BlogFechamentoDoMesEmPlanilhaRoute: BlogFechamentoDoMesEmPlanilhaRoute,
+  BlogIndexRoute: BlogIndexRoute,
+}
+
+const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
+
 interface SolucoesRouteChildren {
   SolucoesBiDataQualityRoute: typeof SolucoesBiDataQualityRoute
   SolucoesBiIaOutsourcingRoute: typeof SolucoesBiIaOutsourcingRoute
@@ -455,7 +565,9 @@ const SolucoesRouteWithChildren = SolucoesRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AgentesDeIaRoute: AgentesDeIaRoute,
+  BlogRoute: BlogRouteWithChildren,
   CartaoRoute: CartaoRoute,
+  CasosRoute: CasosRoute,
   ContatoRoute: ContatoRoute,
   EquipeDeDadosRoute: EquipeDeDadosRoute,
   MetodoRoute: MetodoRoute,

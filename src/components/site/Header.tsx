@@ -25,7 +25,8 @@ const mainLinks: readonly (NavLink | NavDropdown)[] = [
   { to: "/solucoes", label: "Soluções", key: "nav.solutions", children: solutions },
   { to: "/metodo", label: "Método", key: "nav.method" },
   { to: "/equipe-de-dados", label: "Equipe de dados e IA", key: "nav.dataTeam" },
-  { to: "/contato", label: "Contato", key: "nav.contact" },
+  { to: "/casos", label: "Casos", key: "nav.cases" },
+  { to: "/blog", label: "Blog", key: "nav.blog" },
 ] as const;
 
 export function Header() {
@@ -72,14 +73,14 @@ export function Header() {
         </Link>
 
         {/* Desktop navigation */}
-        <nav className="hidden items-center gap-6 md:flex" ref={dropdownRef}>
+        <nav className="hidden items-center gap-4 lg:flex" ref={dropdownRef}>
           {mainLinks.map((l) =>
             "children" in l ? (
               <div key={l.to} className="relative">
                 <button
                   type="button"
                   onClick={() => toggleDropdown(l.label)}
-                  className={`flex items-center gap-1 text-sm transition-colors hover:text-brand-orange ${
+                  className={`flex items-center gap-1 whitespace-nowrap text-sm transition-colors hover:text-brand-orange ${
                     isActive(l.to) ? "font-semibold text-brand-blue" : "text-muted-foreground"
                   }`}
                   aria-expanded={openDropdown === l.label}
@@ -130,7 +131,7 @@ export function Header() {
               <Link
                 key={l.to}
                 to={l.to}
-                className={`text-sm transition-colors hover:text-brand-orange ${
+                className={`whitespace-nowrap text-sm transition-colors hover:text-brand-orange ${
                   isActive(l.to, l.to === "/") ? "font-semibold text-brand-blue" : "text-muted-foreground"
                 }`}
                 activeOptions={{ exact: l.to === "/" }}
@@ -142,10 +143,10 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <LanguageSwitcher />
           </div>
-          <Button asChild size="sm" className="hidden md:inline-flex">
+          <Button asChild size="sm" className="hidden xl:inline-flex">
             <Link
               to="/contato"
               onClick={() => trackEvent("cta_click", { cta: "solicitar_diagnostico", location: "header" })}
@@ -155,7 +156,7 @@ export function Header() {
           </Button>
           <button
             aria-label={mobileOpen ? t("menu.close") : t("menu.open")}
-            className="text-foreground md:hidden"
+            className="text-foreground lg:hidden"
             onClick={() => setMobileOpen((v) => !v)}
           >
             {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -165,7 +166,7 @@ export function Header() {
 
       {/* Mobile navigation */}
       {mobileOpen && (
-        <div className="border-t border-border/70 md:hidden">
+        <div className="border-t border-border/70 lg:hidden">
           <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-3">
             {mainLinks.map((l) =>
               "children" in l ? (
@@ -230,6 +231,13 @@ export function Header() {
                 </Link>
               )
             )}
+            <Link
+              to="/contato"
+              onClick={() => setMobileOpen(false)}
+              className="bg-brand-orange text-white mt-2 inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold"
+            >
+              {t("cta.diagnostic")}
+            </Link>
             <LanguageSwitcher variant="mobile" />
           </nav>
         </div>

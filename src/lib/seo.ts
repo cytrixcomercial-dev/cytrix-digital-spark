@@ -120,6 +120,30 @@ const SEO: Record<string, Override> = {
     description: "Condições de acesso e uso do site da Opriun.",
     crumb: "Termos de Uso",
   },
+  "/casos": {
+    title: "Casos ilustrativos de dados e IA | OPRIUN",
+    description:
+      "Três exemplos ilustrativos de projetos de dados, painéis e agentes de IA: situação, trabalho, prazo e indicador medido.",
+    crumb: "Casos",
+  },
+  "/blog": {
+    title: "Blog de dados e IA | OPRIUN",
+    description:
+      "Artigos sobre Business Intelligence, fechamento de dados, qualidade da informação e agentes de IA para empresas.",
+    crumb: "Blog",
+  },
+  "/blog/consultoria-de-bi": {
+    title: "O que faz uma consultoria de BI | OPRIUN",
+    description:
+      "Os quatro entregáveis de um projeto de BI, os sinais de que a empresa está pronta e o que perguntar antes de contratar.",
+    crumb: "Consultoria de BI",
+  },
+  "/blog/fechamento-do-mes-em-planilha": {
+    title: "Fechamento do mês em planilha | OPRIUN",
+    description:
+      "Cinco sinais de que a planilha passou do limite na hora de fechar o mês e o que fazer primeiro.",
+    crumb: "Fechamento em planilha",
+  },
   "/cartao": {
     title: "Cartão Digital | OPRIUN",
     description: "Cartão digital da Opriun com contatos, WhatsApp, e-mail e LinkedIn.",
@@ -143,6 +167,10 @@ const KEYWORDS: Record<string, string[]> = {
   "/solucoes": ["automação de processos com IA", "integração de sistemas", "Business Intelligence", "agentes de IA"],
   "/contato": ["consultoria de dados", "especialista em BI", "orçamento Business Intelligence"],
   "/seja-um-representante-comercial": ["representante comercial", "parceria comercial", "consultoria de dados"],
+  "/blog": ["blog de dados", "consultoria de BI", "agentes de IA", "Business Intelligence"],
+  "/blog/consultoria-de-bi": ["consultoria de BI", "o que é Business Intelligence", "projetos de BI", "KPIs"],
+  "/blog/fechamento-do-mes-em-planilha": ["fechamento do mês", "planilha de faturamento", "BI e analytics", "indicadores"],
+  "/casos": ["cases de dados", "projetos de BI", "agentes de IA", "automação com IA"],
 };
 
 const ORG_ID = `${SITE_URL}/#organization`;
@@ -261,6 +289,10 @@ export const SITE_ROUTES = [
   "/solucoes/bi-platform",
   "/solucoes/bi-ia-outsourcing",
   "/agentes-de-ia",
+  "/casos",
+  "/blog",
+  "/blog/consultoria-de-bi",
+  "/blog/fechamento-do-mes-em-planilha",
   "/equipe-de-dados",
   "/metodo",
   "/contato",
