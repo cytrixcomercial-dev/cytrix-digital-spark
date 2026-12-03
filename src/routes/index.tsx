@@ -450,7 +450,7 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-24">
-        <p className="eyebrow">Prova social</p>
+        <p className="eyebrow">Confiança</p>
         <h2 className="mt-4 max-w-3xl text-3xl font-bold md:text-4xl">O que dizem nossos clientes</h2>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {testimonials.map((t) => (
