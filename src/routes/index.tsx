@@ -13,6 +13,7 @@ import {
   FileSearch,
   ChevronLeft,
   ChevronRight,
+  Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaSection } from "@/components/site/CtaSection";
@@ -118,6 +119,33 @@ const diagnostic = [
   {
     label: "Investimento",
     value: "Sem custo para empresas a partir de 30 funcionários.",
+  },
+];
+
+const testimonials = [
+  {
+    name: "Ana Caroline",
+    segment: "Saúde",
+    theme: "Automatização de processos",
+    text: "Rotinas de faturamento que tomavam dias da equipe passaram a rodar sozinhas. Hoje o time se dedica ao paciente, não à planilha.",
+  },
+  {
+    name: "Ricardo",
+    segment: "Varejo",
+    theme: "Dashboards inteligentes",
+    text: "Vendas, estoque e margem por loja em um só painel, atualizado todo dia. As reuniões de resultado ficaram mais curtas e objetivas.",
+  },
+  {
+    name: "Mariana",
+    segment: "Indústria",
+    theme: "Governança de dados",
+    text: "Cada indicador passou a ter dono, definição e origem clara. Acabaram as discussões sobre qual número estava certo.",
+  },
+  {
+    name: "Felipe",
+    segment: "Logística",
+    theme: "Consultoria de Dados e IA",
+    text: "A consultoria mapeou nossas prioridades e colocou um agente de IA para acompanhar entregas. Ganhamos previsibilidade na operação.",
   },
 ];
 
@@ -418,6 +446,32 @@ function Index() {
               ))}
             </dl>
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-24">
+        <p className="eyebrow">Prova social</p>
+        <h2 className="mt-4 max-w-3xl text-3xl font-bold md:text-4xl">O que dizem nossos clientes</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {testimonials.map((t) => (
+            <figure key={t.name} className="card-tech flex flex-col p-6">
+              <div className="flex gap-1" aria-label="5 de 5 estrelas" role="img">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="text-brand-orange size-4 fill-current" />
+                ))}
+              </div>
+              <p className="text-brand-orange mt-4 font-mono text-xs tracking-[0.14em] uppercase">
+                {t.theme}
+              </p>
+              <blockquote className="text-muted-foreground mt-3 flex-1 text-sm leading-relaxed">
+                “{t.text}”
+              </blockquote>
+              <figcaption className="border-border/70 mt-6 border-t pt-4">
+                <p className="text-foreground font-semibold">{t.name}</p>
+                <p className="text-muted-foreground text-sm">{t.segment}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
